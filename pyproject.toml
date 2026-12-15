@@ -19,7 +19,7 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-  "logbook>=1.9.2",
+  "logbook>=1.10.1",
   "rich>=15.0.0",
 ]
 dynamic = ["version"]
@@ -37,21 +37,21 @@ sentry = ["sentry-sdk >= 2.67.1"]
 
 [dependency-groups]
 dev = [
-  "pre-commit>=4.6.2",
+  "pre-commit>=4.7.0",
 ]
 docs = [
-  "myst-parser>=5.1.0",
-  "sphinx>=9.1.0",
+  "myst-parser>=5.2.0",
+  "sphinx>=9.2.0",
   "sphinx-autobuild>=2025.8.25",
   "sphinx-book-theme>=1.4.0",
   "sphinxcontrib-asciinema>=0.4.3",
 ]
 lint = [
-  "ruff>=0.16.2",
+  "ruff>=0.17.7",
 ]
 test = [
-  "logbook-stubs>=0.4.0",
-  "pytest>=9.1.1",
+  "logbook-stubs>=0.5.0",
+  "pytest>=9.2.0",
   "pytest-mock",
 ]
 
