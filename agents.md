@@ -38,7 +38,7 @@ uv build
 GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push/PR to main branch:
 
 - **lint**: Runs ruff check and ruff format --check
-- **test**: Runs pytest test suite across Python 3.12, 3.13, and 3.14 using matrix strategy
+- **test**: Runs pytest test suite across Python 3.13, and 3.14 using matrix strategy
 - **docs**: Builds Sphinx documentation using sphinx-build directly to ensure no documentation errors
 
 The workflow requires systemd dependencies for building the journald extra.
@@ -131,7 +131,7 @@ The `logbook-stubs` package provides type stubs for the `logbook` library since 
 
 ### Python Version
 
-- Requires Python >= 3.12
+- Requires Python >= 3.13
 - Uses modern Python syntax (e.g., `type` alias syntax in handlers.py:14)
 
 ### Type Hints

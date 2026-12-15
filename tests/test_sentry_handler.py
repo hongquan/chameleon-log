@@ -130,7 +130,9 @@ def test_sentry_handler_sends_exception(capture_events: list[dict], logger: logb
     event = capture_events[0]
     assert event['exception'] is not None
     mechanism = event.get('exception', {}).get('values', [{}])[0].get('mechanism', {})
-    assert mechanism == {'type': 'logbook', 'handled': True}
+    # sentry-sdk adds its own keys (e.g. ``exception_id``), so assert ours.
+    assert mechanism.get('type') == 'logbook'
+    assert mechanism.get('handled') is True
     assert event['level'] == 'error'
     assert event['logger'] == 'testlogger'
     assert event['logentry']['formatted'] == 'failed'

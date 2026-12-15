@@ -202,6 +202,7 @@ class RichHandler(StreamHandler):
         self.lock.acquire()
         try:
             self.ensure_stream_is_open()
+            assert self.stream is not None
             self.stream.write(message)
             self.stream.write('\n')
             if self.should_flush():

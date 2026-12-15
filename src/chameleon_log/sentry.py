@@ -133,13 +133,10 @@ class SentryHandler(Handler):
         if not client.is_active():
             return
 
-        client_options = client.options
-
         exc_info = record.exc_info
         if isinstance(exc_info, tuple) and exc_info[0] is not None:
             event, hint = event_from_exception(
                 exc_info,
-                client_options=client_options,
                 mechanism={'type': 'logbook', 'handled': True},
             )
         # Records without a real exception create an empty event. Logbook's

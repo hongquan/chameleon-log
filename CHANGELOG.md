@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.0.0] - 2026-12-15
+
+### Changed
+
+- Drop Python 3.12 support.
+- `SentryHandler` now requires `sentry-sdk` v3.1.0+.
+- The `journald` extra now requires `journald-send` v0.4.0+.
+- Raise the `logbook` requirement to v1.10.1+.
+
+
 ## [3.2.0] - 2026-08-13
 
 ### Added
@@ -130,6 +140,7 @@
 - Legacy release (project was rewritten for v1.0.0)
 
 
+[4.0.0]: https://github.com/hongquan/chameleon-log/releases/tag/v4.0.0
 [3.2.0]: https://github.com/hongquan/chameleon-log/releases/tag/v3.2.0
 [3.1.0]: https://github.com/hongquan/chameleon-log/releases/tag/v3.1.0
 [3.0.0]: https://github.com/hongquan/chameleon-log/releases/tag/v3.0.0
