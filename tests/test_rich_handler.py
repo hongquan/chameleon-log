@@ -1,4 +1,6 @@
+import re
 from io import StringIO
+from pathlib import Path
 
 import logbook
 from rich.console import Console
@@ -186,3 +188,51 @@ def test_rich_handler_console_false_returns_none() -> None:
     """Test that console=False means the console property returns None."""
     handler = RichHandler(console=False)
     assert handler.console is None
+
+
+def test_rich_handler_puts_path_on_message_row_for_multiline_message(logger: logbook.Logger) -> None:
+    """A multi-line message keeps the path column on the first row only."""
+    stream = StringIO()
+    console = Console(file=stream, width=80, color_system=None)
+    handler = RichHandler(console=console)
+
+    with handler:
+        logger.info('first line\nsecond line\nthird line')
+        output = stream.getvalue()
+
+    lines = output.splitlines()
+    filename = Path(__file__).name
+
+    assert len(lines) == 3
+    assert 'first line' in lines[0]
+    assert filename in lines[0]
+    assert 'second line' in lines[1]
+    assert 'third line' in lines[2]
+    assert all(filename not in line for line in lines[1:])
+
+
+def test_rich_handler_traceback_uses_full_width_without_path_column(logger: logbook.Logger) -> None:
+    """Continuation renderables (the traceback) span the full width with no path column."""
+    width = 100
+    stream = StringIO()
+    console = Console(file=stream, width=width, color_system=None)
+    handler = RichHandler(console=console, rich_tracebacks=True)
+
+    with handler:
+        try:
+            raise ValueError('Test exception message')
+        except ValueError:
+            logger.exception('An exception occurred')
+        output = stream.getvalue()
+
+    lines = output.splitlines()
+    path_column = re.compile(r'\S+\.py:\d+\s*$')
+
+    assert 'An exception occurred' in lines[0]
+    assert path_column.search(lines[0])
+    assert not any(path_column.search(line) for line in lines[1:])
+
+    top_border = next(line for line in lines[1:] if '╮' in line)
+    bottom_border = next(line for line in lines[1:] if '╯' in line)
+    assert top_border.index('╮') == width - 1
+    assert bottom_border.index('╯') == width - 1
